@@ -1,0 +1,182 @@
+/* Глобальные стили приложения.
+   1) Tailwind + примитивы shadcn (анимации, data-* варианты).
+   2) В :root задаёшь семантические CSS-переменные темы.
+   3) В @theme inline связываешь их с палитрой Tailwind → классы bg-background, text-foreground и т.д.
+   При добавлении компонентов из shadcn недостающие токены возьми из доки:
+   https://ui.shadcn.com/docs/theming */
+
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "./fonts.css";
+
+@theme inline {
+  --font-raleway:
+    "Raleway", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji";
+
+  --breakpoint-2xl: 1280;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-pressed: var(--secondary-pressed);
+  --color-secondary-pressed-border: var(--secondary-pressed-border);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-pressed: var(--destructive-pressed);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-xs: calc(var(--radius) * 0.375);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+  --radius-2xl: calc(var(--radius) * 1.5);
+  --radius-3xl: calc(var(--radius) * 2);
+
+  --color-focused: var(--focused);
+
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-disabled-muted: var(--disabled-muted);
+
+  --color-light-blue: hsl(217, 40%, 96%);
+
+  --color-navigation-link: var(--navigation-link);
+  --color-navigation-link-hover: var(--navigation-link-hover);
+  --color-navigation-link-pressed: var(--navigation-link-pressed);
+  --color-navigation-link-disabled: var(--navigation-link-disabled);
+  --color-navigation-link-focused: var(--navigation-link-focused);
+  --color-navigation-link-active: var(--navigation-link-active);
+}
+
+/*
+--radius-xs = 0.375 - 6px - checkbox
+--radius-sm = 0.5 - 8px - small buttons
+--radius-md = 0.75 - 12px - medium/lists buttons
+--radius-lg = --radius - 16px - base/large components
+--radius-xl = 1.25 - 20px - cards/footer
+--radius-2xl = 1.5 - 24px -
+--radius-3xl = 2 - 32px - sections
+*/
+
+/*
+  Свои значения — меняй oklch(...) / hex здесь.
+  Токены chart-*, sidebar-* добавь по необходимости (см. theming docs).
+*/
+
+:root {
+  /* #fdfdfd - background */
+  --color-white: hsl(0, 0%, 99%);
+  /* #252728 - TextPrimary/CTAbutton */
+  --color-black: hsl(200, 4%, 15%);
+  /* #9a9ba9 - TextSecondary */
+  --color-gray: hsl(236, 8%, 63%);
+  /* #f7f8f9 - HoverButton/FiltersCard/SearchBox */
+  --color-light-gray-100: hsl(210, 14%, 97%);
+  /* #dadada - DisabledState */
+  --color-light-gray-200: hsl(0, 0%, 85%);
+  /* #d3e9f7 - bgCardsHover/SecondaryButton */
+  --color-blue: hsl(203, 69%, 90%);
+  /* #f1f4f9 - bgCardsDisabled/footer */
+  --color-light-blue: hsl(218, 40%, 96%);
+
+  /* #ff5330 - textError/Stroke */
+  --color-red: hsl(10, 100%, 59%);
+  /* #ffedea - BgError ? */
+  --color-light-red: hsl(10, 100%, 96%);
+
+  /* #002bff - Primary Brand/ButtonBg/EnabledMenuText */
+  --color-glowing-blue: hsl(24, 95%, 53%);
+  /* #0e2fd6 - hover primary / pressed secondary  */
+  --color-light-glowing-blue: hsl(22, 90%, 48%);
+  /* #0021cc - pressed primary  */
+  --color-blue-primary: hsl(20, 87%, 41%);
+  /* #e5e9ef - pressed secondary background */
+  --color-lighted: hsl(216, 24%, 92%);
+  /* #041e9a - buttons focused state */
+  --color-dark-blue: hsl(16, 85%, 34%);
+}
+
+:root {
+  --radius: 1rem;
+  --background: var(--color-white);
+  --foreground: var(--color-black);
+  --card: var(--color-white);
+  --card-foreground: var(--color-black);
+  --popover: var(--color-white);
+  --popover-foreground: var(--color-black);
+  --popover-shadow: 0px 4px 12px hsla(236, 8%, 63%, 0.15);
+  --shadow: var(--color-gray);
+  /* TODO - shadow --color-gray. Refactor to raw color values  */
+
+  --primary: var(--color-glowing-blue);
+  --primary-foreground: var(--color-white);
+  --primary-hover: var(--color-light-glowing-blue);
+  --primary-pressed: var(--color-blue-primary);
+  --secondary: var(--color-white);
+  --secondary-foreground: var(--color-black);
+  --secondary-hover: var(--color-light-blue);
+  --secondary-pressed: var(--color-lighted);
+  --secondary-pressed-border: var(--color-light-glowing-blue);
+  --secondary-button: var(--color-blue);
+
+  --text-secondary: var(--color-gray);
+
+  --muted: var(--color-light-gray-100);
+  --muted-foreground: var(--color-gray);
+  --accent: var(--color-light-gray-100);
+  --accent-foreground: var(--color-black);
+  --destructive: var(--color-red);
+  --destructive-foreground: var(--color-white);
+  --destructive-pressed: hsl(10, 100%, 49%); /* color not from figma */
+  /* made lightness 10% less than --color-red for darker btn tone */
+
+  --border: var(--color-gray);
+  --input: var(--color-gray);
+  --ring: var(--color-dark-blue);
+
+  --focused: var(--color-dark-blue);
+
+  --disabled: var(--color-light-gray-200);
+  --disabled-foreground: var(--color-gray);
+  --disabled-muted: var(--color-light-gray-100);
+
+  /* Navigation */
+  --navigation-link: var(--color-black);
+  --navigation-link-hover: var(--color-glowing-blue);
+  --navigation-link-pressed: var(--color-light-glowing-blue);
+  --navigation-link-disabled: var(--color-light-gray-200);
+  --navigation-link-focused: var(--color-dark-blue);
+  --navigation-link-active: var(--color-glowing-blue);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-raleway text-foreground;
+    font-feature-settings: "lnum" 1, "pnum" 1;
+  }
+}

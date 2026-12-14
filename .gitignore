@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+.env
+
+coverage
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OXLint local config (ignore local config files and folders)
+.oxlintrc
+.oxlintrc.json
+.oxlintrc.js
+.oxlintrc.cjs
+.oxlintrc.yaml
+.oxlintrc.yml
+.oxlintrc.*
+.oxlint/
+oxlint.config.js
+oxlint.config.cjs
+oxlint.config.mjs
+oxlint.config.ts
+reports/*
+.vscode/settings.json

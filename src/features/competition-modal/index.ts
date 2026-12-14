@@ -1,0 +1,1 @@
+export { CompetitionModal } from "./ui/competition-modal";
